@@ -161,7 +161,16 @@ jobs:
         uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0 # v2.0.9
         with:
           version: ${{ env.LLVM_VERSION }}
-
+      - name: Ensure unzip is available
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            choco install unzip -y --no-progress
+            export PATH="/c/ProgramData/chocolatey/bin:$PATH"
+            echo "C:\ProgramData\chocolatey\bin" >> "$GITHUB_PATH"
+          fi
+          command -v unzip
+          unzip -v
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
